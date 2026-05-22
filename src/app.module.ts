@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { DepartamentosModule } from './departamentos/departamentos.module';
+import { EmpleadoModule } from './empleados/empleado.module';
 
 @Module({
   imports: [
@@ -15,8 +15,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       autoLoadEntities: true,
       synchronize: true,
     }),
+    DepartamentosModule,
+    EmpleadoModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}
